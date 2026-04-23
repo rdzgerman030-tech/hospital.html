@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pre Registro - NEOMED</title>
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <style>
+/* 🔥 MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 320px;
+  animation: aparecer 0.3s ease;
+}
+
+.modal-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.modal-box button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: #6cc04a;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* 🔔 TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #6cc04a;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ✔️ CHECK */
+.check {
+  font-size: 50px;
+  color: #28a745;
+  animation: pop 0.4s ease;
+}
+
+/* ❌ ERROR */
+.input-error {
+  border: 2px solid red !important;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo">
+      <div class="logo-icon">✚</div>
+      <div class="logo-text">
+        <span class="logo-main">NEOMED</span>
+        <span class="logo-sub">Hospital Ecatepec</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <nav class="menu">
+      <a href="index.html">SOMOS</a>
+      <a href="HOSPITALES.html">HOSPITALES</a>
+      <a href="DIRECTORIO%20MEDICO.HTML">DIRECTORIO MÉDICO</a>
+      <a href="servicios.html">SERVICIOS</a>
+    </nav>
+  </div>
+
+  <div class="nav-right">
+    <a href="registro.html" class="btn-registro active">PRE REGISTRO →</a>
+  </div>
+</header>
+
+<!-- FORMULARIO -->
+<section class="formulario" id="formulario">
+
+<h2>DATOS PERSONALES</h2>
+
+<div class="form-grid">
+<input type="text" id="nombre" placeholder="Nombre completo*">
+<input type="date">
+
+<select>
+<option>Selecciona género</option>
+<option>Masculino</option>
+<option>Femenino</option>
+</select>
+
+<input type="number" placeholder="Edad*">
+<input type="text" placeholder="CURP*">
+<input type="tel" placeholder="Teléfono*">
+<input type="email" placeholder="Correo electrónico*">
+<input type="text" placeholder="Domicilio actual*">
+<input type="text" placeholder="Alergias">
+<input type="text" placeholder="Enfermedades">
+
+<input type="text" placeholder="Nombre del responsable*">
+<input type="tel" placeholder="Teléfono del responsable*">
+</div>
+
+<h2>PROCEDIMIENTO</h2>
+
+<div class="form-grid">
+<input type="text" value="NEOMED Ecatepec" readonly>
+<input type="text" placeholder="Tipo de procedimiento*">
+
+<input type="date" id="fechaCita">
+
+<select id="horaCita">
+<option>Selecciona horario</option>
+<option>09:00</option>
+<option>10:00</option>
+<option>11:00</option>
+</select>
+
+<input type="text" placeholder="Nombre del médico*">
+</div>
+
+<div class="form-submit">
+  <button type="button" onclick="guardarRegistro()">Enviar</button>
+</div>
+
+</section>
+
+<!-- 🔥 MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-icon">📅</div>
+    <h2 id="modalTitulo"></h2>
+    <p id="modalTexto"></p>
+    <button onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<!-- 🔔 TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- 🔊 SONIDO -->
+<audio id="sonidoOK" src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-beep-221.mp3"></audio>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>NEOMED Hospital Ecatepec</p>
+</footer>
+
+<script>
+
+const doctores = [
+  { nombre: "Dr. García", especialidad: "Cardiología", consultorio: 101 },
+  { nombre: "Dra. López", especialidad: "Pediatría", consultorio: 202 },
+  { nombre: "Dr. Hernández", especialidad: "Traumatología", consultorio: 303 }
+];
+
+function mostrarModal(titulo, texto){
+  document.getElementById("modalTitulo").innerText = titulo;
+  document.getElementById("modalTexto").innerText = texto;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function cerrarModal(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function mostrarToast(msg){
+  const t = document.getElementById("toast");
+  t.innerText = msg;
+  t.classList.add("show");
+
+  setTimeout(() => t.classList.remove("show"), 3000);
+}
+
+function sonidoOK(){
+  document.getElementById("sonidoOK").play();
+}
+
+function limpiarErrores(){
+  document.querySelectorAll("input, select").forEach(el=>{
+    el.classList.remove("input-error");
+  });
+}
+
+function marcarError(el){
+  el.classList.add("input-error");
+}
+
+function guardarRegistro(){
+
+  limpiarErrores();
+
+  const nombre = document.getElementById("nombre");
+  const fecha = document.getElementById("fechaCita");
+  const hora = document.getElementById("horaCita");
+
+  if(!nombre.value){
+    marcarError(nombre);
+    mostrarModal("⚠️ Falta información", "Ingresa el nombre del paciente");
+    return;
+  }
+
+  if(!fecha.value){
+    marcarError(fecha);
+    mostrarModal("⚠️ Falta fecha", "Selecciona una fecha");
+    return;
+  }
+
+  if(hora.value === "Selecciona horario"){
+    marcarError(hora);
+    mostrarModal("⚠️ Falta horario", "Selecciona una hora");
+    return;
+  }
+
+  let citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+  if(citas.some(c => c.fecha === fecha.value && c.hora === hora.value)){
+    mostrarModal("❌ Ocupado", "Ese horario ya está ocupado");
+    return;
+  }
+
+  const doctor = doctores[Math.floor(Math.random() * doctores.length)];
+
+  const nueva = {
+    nombre: nombre.value,
+    fecha: fecha.value,
+    hora: hora.value,
+    doctor: doctor.nombre,
+    especialidad: doctor.especialidad,
+    consultorio: doctor.consultorio
+  };
+
+  citas.push(nueva);
+  localStorage.setItem("citas", JSON.stringify(citas));
+
+  sonidoOK();
+  mostrarToast("Cita registrada correctamente");
+
+  document.getElementById("formulario").innerHTML = `
+    <div class="cita-box">
+     <div class="logo-confirmacion">
+     <div class="logo-icon">✚</div>
+     <div class="logo-text">
+    <span class="logo-main">NEOMED</span>
+    <span class="logo-sub">Hospital Ecatepec</span>
+    </div>
+    </div>
+      <h2>Registro exitoso</h2>
+      <p><strong>${nueva.nombre}</strong></p>
+      <p>${nueva.fecha} - ${nueva.hora}</p>
+      <p>${nueva.doctor}</p>
+      <p>${nueva.especialidad}</p>
+      <p>Consultorio ${nueva.consultorio}</p>
+    </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>

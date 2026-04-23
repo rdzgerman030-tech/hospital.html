@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Directorio Médico - NEOMED</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+
+  <div class="nav-left">
+    <div class="logo">
+      <div class="logo-icon">✚</div>
+      <div class="logo-text">
+        <span class="logo-main">NEOMED</span>
+        <span class="logo-sub">Hospital Ecatepec</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <nav class="menu">
+      <a href="index.html">SOMOS</a>
+      <a href="HOSPITALES.html">HOSPITALES</a>
+      <a href="DIRECTORIO%20MEDICO.HTML" class="active">DIRECTORIO MÉDICO</a>
+      <a href="servicios.html">SERVICIOS</a>
+    </nav>
+  </div>
+
+  <div class="nav-right">
+    <a href="registro.html" class="btn-registro">PRE REGISTRO →</a>
+  </div>
+
+</header>
+
+
+<!-- ================= DIRECTORIO ================= -->
+<section class="directorio">
+
+  <h2>Directorio Médico</h2>
+
+  <div class="doctor-grid" id="doctorGrid"></div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <h2>Estás en buenas manos</h2>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Servicios</a>
+      <a href="#">Promociones</a>
+      <a href="#">Contacto</a>
+      <a href="#">Términos</a>
+    </div>
+
+    <div class="footer-contact">
+      <p>CALL CENTER</p>
+      <div class="telefono">📞 +52 55 4169 8514</div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>NEOMED Hospital Ecatepec</p>
+  </div>
+
+</footer>
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+// ================= DOCTORES =================
+const doctores = [
+  {nombre:"Carlos Mendoza Ruiz", especialidad:"Cardiología", exp:12, consultorio:45, tel:"55 1234 5678"},
+  {nombre:"Andrea López Torres", especialidad:"Pediatría", exp:8, consultorio:12, tel:"55 2345 6789"},
+  {nombre:"Luis Ramírez Soto", especialidad:"Traumatología", exp:15, consultorio:78, tel:"55 3456 7890"},
+  {nombre:"Fernanda Castillo Vega", especialidad:"Ginecología", exp:10, consultorio:23, tel:"55 4567 8901"},
+  {nombre:"Jorge Navarro Díaz", especialidad:"Neurología", exp:18, consultorio:56, tel:"55 5678 9012"},
+  {nombre:"Paola Herrera Cruz", especialidad:"Dermatología", exp:6, consultorio:34, tel:"55 6789 0123"},
+  {nombre:"Ricardo Ortega Luna", especialidad:"Oncología", exp:20, consultorio:90, tel:"55 7890 1234"},
+  {nombre:"Sofía Jiménez Ríos", especialidad:"Oftalmología", exp:9, consultorio:67, tel:"55 8901 2345"},
+  {nombre:"Daniel Vargas León", especialidad:"Urología", exp:14, consultorio:88, tel:"55 9012 3456"},
+  {nombre:"Valeria Méndez Paredes", especialidad:"Endocrinología", exp:7, consultorio:11, tel:"55 1122 3344"},
+  {nombre:"Miguel Salazar Peña", especialidad:"Gastroenterología", exp:13, consultorio:99, tel:"55 2233 4455"},
+  {nombre:"Lucía Romero Castro", especialidad:"Psicología", exp:5, consultorio:44, tel:"55 3344 5566"},
+  {nombre:"Fernando Torres Silva", especialidad:"Cirugía General", exp:16, consultorio:120, tel:"55 4455 6677"},
+  {nombre:"Diana Morales Núñez", especialidad:"Neonatología", exp:11, consultorio:140, tel:"55 5566 7788"},
+  {nombre:"Roberto Fuentes Rojas", especialidad:"Reumatología", exp:17, consultorio:160, tel:"55 6677 8899"},
+  {nombre:"Camila Pineda Estrada", especialidad:"Nutrición", exp:4, consultorio:180, tel:"55 7788 9900"},
+  {nombre:"Hugo Cabrera Márquez", especialidad:"Psiquiatría", exp:19, consultorio:200, tel:"55 8899 0011"},
+  {nombre:"Elena Vargas Salas", especialidad:"Otorrinolaringología", exp:9, consultorio:220, tel:"55 9900 1122"},
+  {nombre:"Alejandro Domínguez Lara", especialidad:"Medicina Interna", exp:14, consultorio:250, tel:"55 1010 2020"},
+  {nombre:"Mariana Soto Aguilar", especialidad:"Anestesiología", exp:10, consultorio:300, tel:"55 2020 3030"}
+];
+
+// ================= MOSTRAR =================
+function cargarDoctores() {
+  const cont = document.getElementById("doctorGrid");
+
+  doctores.forEach((doc, i) => {
+    cont.innerHTML += `
+      <div class="doctor-card" onclick="verDoctor(${i})">
+
+        <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZG9jdG9yfGVufDB8fDB8fHww">
+
+        <h3>${doc.nombre}</h3>
+        <p>${doc.especialidad}</p>
+
+        <p><b>Hospital:</b> Ecatepec</p>
+        <p><b>Consultorio:</b> ${doc.consultorio}</p>
+        <p>📞 ${doc.tel}</p>
+
+      </div>
+    `;
+  });
+}
+
+// ================= INFO =================
+function verDoctor(i) {
+  const doc = doctores[i];
+
+  alert(
+`👨‍⚕️ ${doc.nombre}
+Especialidad: ${doc.especialidad}
+Experiencia: ${doc.exp} años
+Hospital: Ecatepec
+Consultorio: ${doc.consultorio}
+Tel: ${doc.tel}`
+  );
+}
+
+// INICIAR
+document.addEventListener("DOMContentLoaded", cargarDoctores);
+</script>
+
+<!-- ================= MODAL DOCTOR ================= -->
+<div id="modalDoctor" class="modal">
+  <div class="modal-content">
+
+    <span class="cerrar" onclick="cerrarModal()">×</span>
+
+    <h2 id="modalNombre"></h2>
+    <p id="modalEspecialidad"></p>
+    <p id="modalExp"></p>
+    <p id="modalHospital"></p>
+    <p id="modalConsultorio"></p>
+    <p id="modalTel"></p>
+
+  </div>
+</div>
+
+</body>
+</html>

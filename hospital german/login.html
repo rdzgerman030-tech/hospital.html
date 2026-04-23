@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login NEOMED</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef1f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Caja principal */
+.login-container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  width: 360px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: #2ecc71;
+  margin-right: 10px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-main {
+  font-weight: bold;
+  font-size: 18px;
+  color: #000;
+}
+
+.logo-sub {
+  font-size: 12px;
+  color: gray;
+}
+
+/* Título */
+h1 {
+  font-size: 22px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* Botón */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #1e6bb8;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #155a9c;
+}
+
+/* Link */
+.link {
+  margin-top: 15px;
+  display: block;
+  font-size: 13px;
+  color: #1e6bb8;
+  text-decoration: none;
+  text-align: center;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+</style>
+
+</head>
+<body>
+
+<div class="login-container">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <div class="logo-icon">✚</div>
+    <div class="logo-text">
+      <span class="logo-main">NEOMED</span>
+      <span class="logo-sub">Hospital Ecatepec</span>
+    </div>
+  </div>
+
+  <!-- Título -->
+  <h1>Ingresar</h1>
+
+  <!-- FORM -->
+  <form onsubmit="login(event)">
+    <input id="user" type="text" placeholder="Usuario" required>
+    <input id="pass" type="password" placeholder="Contraseña" required>
+    <button type="submit">Iniciar sesión</button>
+  </form>
+
+  <a href="#" class="link">¿Has extraviado la contraseña?</a>
+
+</div>
+
+<!-- SCRIPT -->
+<script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

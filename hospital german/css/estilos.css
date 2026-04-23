@@ -1,0 +1,1247 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  padding: 15px 40px;
+  background: #f4f4f4;
+  border-bottom: 3px solid #8dc63f;
+}
+
+/* IZQUIERDA */
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+/* CENTRO */
+.nav-center {
+  display: flex;
+  justify-content: center;
+}
+
+/* DERECHA */
+.nav-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* LOGO FUTURISTA */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: #8dc63f;
+  text-shadow: 0 0 10px #8dc63f;
+  animation: glow 2s infinite alternate;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-main {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #111;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* ANIMACIÓN LOGO */
+@keyframes glow {
+  from { text-shadow: 0 0 5px #8dc63f; }
+  to { text-shadow: 0 0 20px #8dc63f; }
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  position: relative;
+}
+
+.menu a:hover::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #8dc63f;
+  bottom: -5px;
+  left: 0;
+}
+
+/* BOTÓN */
+.btn-registro {
+  background: #8dc63f;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.btn-registro:hover {
+  background: #6fa32f;
+}
+
+
+/* ================= CARRUSEL PRINCIPAL ================= */
+.carousel {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  position: relative;
+}
+
+.slides {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slides img.active {
+  opacity: 1;
+}
+
+
+/* ================= BLOG ================= */
+.blog {
+  padding: 50px;
+  text-align: center;
+}
+
+.blog h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.blog p {
+  max-width: 700px;
+  margin: auto;
+  margin-bottom: 40px;
+}
+
+
+/* ================= CARDS ================= */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  width: 280px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+
+/* ================= PROMOCIONES ================= */
+.promo-section {
+  padding: 60px 40px;
+  background: #f8f8f8;
+  text-align: center;
+}
+
+.promo-title {
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.promo-title span {
+  color: #8dc63f;
+}
+
+
+/* CONTENEDOR */
+.promo-carousel {
+  position: relative;
+  overflow: hidden;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* TRACK */
+.promo-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.6s cubic-bezier(.77,0,.18,1);
+  cursor: grab;
+}
+
+/* IMAGENES */
+
+
+/* ================= CERTIFICACIONES ================= */
+.certificaciones {
+  background: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.certificaciones h3 {
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.cert-logos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+}
+
+.cert-logos img {
+  height: 50px;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+  transition: 0.3s;
+}
+
+.cert-logos img:hover {
+  transform: scale(1.1);
+}
+
+
+/* ================= FOOTER ================= */
+.footer {
+  background: #8dc63f;
+  color: white;
+  padding: 60px 40px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-left h2 {
+  font-size: 40px;
+  font-weight: 300;
+}
+
+/* LINKS */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* TELÉFONO */
+.footer-contact {
+  text-align: right;
+}
+
+.telefono {
+  background: black;
+  padding: 10px 20px;
+  margin-top: 10px;
+  display: inline-block;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* FOOTER FINAL */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 13px;
+}
+/* ================= ABOUT ================= */
+.about {
+  padding: 80px 40px;
+  background: #ffffff;
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* TARJETAS */
+.about-card {
+  background: #f8f8f8;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+}
+
+/* TITULOS */
+.about-card h2 {
+  margin-bottom: 15px;
+  color: #8dc63f;
+}
+
+/* TEXTO */
+.about-card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* LISTA */
+.about-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-card ul li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 15px;
+}
+
+.about-card ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #8dc63f;
+}
+
+/* TARJETA GRANDE */
+.about-card.full {
+  grid-column: span 3;
+}
+/* ================= HOSPITALES ================= */
+.hospitales {
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.hospitales h2 {
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+
+.hospital-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.hospital-card {
+  width: 300px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.hospital-card:hover {
+  transform: translateY(-10px);
+}
+
+.hospital-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.hospital-card h3 {
+  margin: 15px 0 5px;
+}
+
+.hospital-card p {
+  margin-bottom: 15px;
+  color: #666;
+}
+
+
+/* ================= CERTIFICACIONES ================= */
+.certificaciones {
+  background: #fff;
+  padding: 40px;
+  text-align: center;
+}
+
+.cert-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.cert-logos img {
+  height: 50px;
+  opacity: 0.7;
+  filter: grayscale(100%);
+  transition: 0.3s;
+}
+
+.cert-logos img:hover {
+  opacity: 1;
+  filter: none;
+}
+
+
+/* ================= FOOTER ================= */
+.footer {
+  background: #8dc63f;
+  color: white;
+  padding: 60px 40px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-left h2 {
+  font-size: 40px;
+  font-weight: 300;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-contact {
+  text-align: right;
+}
+
+.telefono {
+  background: black;
+  padding: 10px 20px;
+  margin-top: 10px;
+  display: inline-block;
+  border-radius: 5px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 15px;
+}
+
+/* ================= HOSPITALES ================= */
+.hospitales {
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.hospitales h2 {
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+
+.hospital-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.hospital-card {
+  width: 300px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.hospital-card:hover {
+  transform: translateY(-10px);
+}
+
+.hospital-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.hospital-card h3 {
+  margin: 15px 0 5px;
+}
+
+.hospital-card p {
+  margin-bottom: 15px;
+  color: #666;
+}
+
+
+/* ================= CERTIFICACIONES ================= */
+.certificaciones {
+  background: #fff;
+  padding: 40px;
+  text-align: center;
+}
+
+.cert-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.cert-logos img {
+  height: 50px;
+  opacity: 0.7;
+  filter: grayscale(100%);
+  transition: 0.3s;
+}
+
+.cert-logos img:hover {
+  opacity: 1;
+  filter: none;
+}
+
+
+/* ================= FOOTER ================= */
+.footer {
+  background: #8dc63f;
+  color: white;
+  padding: 60px 40px 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-left h2 {
+  font-size: 40px;
+  font-weight: 300;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-contact {
+  text-align: right;
+}
+
+.telefono {
+  background: black;
+  padding: 10px 20px;
+  margin-top: 10px;
+  display: inline-block;
+  border-radius: 5px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 15px;
+}
+
+.form-cita {
+  padding: 40px;
+  text-align: center;
+}
+
+.form-cita input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 250px;
+}
+
+.form-cita button {
+  background: #8dc63f;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.cita {
+  background: white;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+}
+.directorio {
+  padding: 60px;
+  text-align: center;
+}
+
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.doctor-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: left;
+}
+
+.doctor-card:hover {
+  transform: translateY(-10px);
+}
+
+.doctor-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.doctor-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain; /* 🔥 para logos */
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+
+
+/* ================= MODAL ================= */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 350px;
+  text-align: left;
+  animation: aparecer 0.3s ease;
+}
+
+.modal-content h2 {
+  color: #8dc63f;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  margin: 5px 0;
+}
+
+.cerrar {
+  float: right;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.servicios-hero {
+  height: 400px;
+  background: url('https://images.unsplash.com/photo-1588776814546-ec7e94d9d6e4') center/cover;
+  position: relative;
+  color: white;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+.servicios-container {
+  position: relative;
+  padding: 60px;
+}
+
+.servicios-menu ul {
+  list-style: none;
+}
+
+.servicios-menu li {
+  font-size: 22px;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.servicios-menu li:hover {
+  color: #8dc63f;
+}
+
+.servicio-info {
+  padding: 60px;
+  background: #e9f0d5;
+}
+
+.servicio-info h2 {
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+}
+
+.servicio-info button {
+  margin-top: 20px;
+  background: #8dc63f;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+}
+.servicio-info {
+  padding: 60px;
+  background: #eef5d9;
+}
+
+.info-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.info-text {
+  flex: 1;
+  transition: 0.3s;
+}
+
+.info-img img {
+  width: 400px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+/* ANIMACIONES 🔥 */
+.fade-out {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.servicios-menu li.activo {
+  color: #8dc63f;
+  font-weight: bold;
+}
+
+.servicios-menu li {
+  transition: 0.3s;
+}
+
+.servicios-menu li:hover {
+  color: #8dc63f;
+  transform: translateX(10px);
+}
+
+.formulario {
+  padding: 60px;
+  background: #f5f5f5;
+}
+
+.formulario h2 {
+  margin: 40px 0 20px;
+  color: #333;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-grid input,
+.form-grid select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+.form-submit {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.form-submit button {
+  background: #8dc63f;
+  color: white;
+  padding: 15px 40px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 25px;
+  border: none;
+  background: white;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+.form-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+  text-align: center;
+  background: #0a3d62;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.form-container input,
+.form-container select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.form-container input:focus {
+  border-color: #38ada9;
+}
+
+.form-container button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: #38ada9;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-container button:hover {
+  background: #0a3d62;
+}
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  width: 400px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  background: #0a3d62;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.modal-content p {
+  margin: 8px 0;
+}
+
+.modal-content button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  background: #38ada9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 80px;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+h3 {
+  margin-top: 15px;
+  color: #0a3d62;
+}
+
+/* ===== NEOMED UI (NO INTERFIERE) ===== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 320px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #6cc04a;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.input-error {
+  border: 2px solid red !important;
+}
+
+.check {
+  font-size: 50px;
+  color: #28a745;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* TABLETS */
+@media (max-width: 1024px){
+
+  .navbar{
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .nav-center{
+    display: none; /* ocultar menú en tablet */
+  }
+
+  .cards{
+    flex-wrap: wrap;
+  }
+
+  .about-container{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doctor-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .info-container{
+    flex-direction: column;
+  }
+
+}
+
+/* MÓVIL */
+@media (max-width: 768px){
+
+  .navbar{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu{
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .carousel{
+    height: 250px;
+  }
+
+  .cards{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card{
+    width: 90%;
+  }
+
+  .about-container{
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .info-container{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-img img{
+    width: 100%;
+  }
+
+  .promo-track img{
+    width: 100%;
+  }
+
+  .footer-content{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-contact{
+    text-align: center;
+  }
+
+}
+
+/* CELULARES PEQUEÑOS */
+@media (max-width: 480px){
+
+  .logo-main{
+    font-size: 16px;
+  }
+
+  .logo-sub{
+    font-size: 10px;
+  }
+
+  h1, h2{
+    font-size: 20px;
+  }
+
+  .promo-track img{
+    height: 250px;
+  }
+
+}
+.promo-track {
+  display: flex;
+  gap: 0; /* 🔥 cambiar de 20px a 0 */
+  transition: transform 0.6s cubic-bezier(.77,0,.18,1);
+  cursor: grab;
+}
+
+/* ================= PROMOCIONES ================= */
+.promo-section {
+  padding: 60px 40px;
+  background: #f8f8f8;
+  text-align: center;
+}
+
+.promo-title {
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.promo-title span {
+  color: #8dc63f;
+}
+
+/* CONTENEDOR */
+.promo-carousel {
+  position: relative;
+  overflow: hidden;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* TRACK */
+.promo-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s ease;
+}
+
+/* IMÁGENES (4 visibles) */
+.promo-track img {
+  flex: 0 0 calc(25% - 15px);
+  height: 380px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* ===== FLECHAS FUTURISTAS NEÓN ===== */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  width: 55px;
+  height: 55px;
+  
+  border-radius: 50%;
+  border: 2px solid #00ff88;
+  
+  background: rgba(0, 255, 136, 0.08);
+  backdrop-filter: blur(8px);
+  
+  color: #00ff88;
+  font-size: 24px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 0 8px #00ff88,
+    0 0 15px rgba(0,255,136,0.5),
+    inset 0 0 8px rgba(0,255,136,0.3);
+
+  transition: all 0.3s ease;
+  z-index: 10;
+
+  animation: neonPulse 2s infinite;
+}
+
+.arrow.left { left: 10px; }
+.arrow.right { right: 10px; }
+
+.arrow:hover {
+  background: #00ff88;
+  color: #000;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* animación */
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 5px #00ff88; }
+  50% { box-shadow: 0 0 25px #00ff88; }
+  100% { box-shadow: 0 0 5px #00ff88; }
+}

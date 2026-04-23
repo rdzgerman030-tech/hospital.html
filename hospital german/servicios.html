@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Servicios - NEOMED</title>
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <style>
+    .servicios-hero {
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      transition: 0.5s ease;
+    }
+
+    .certificaciones {
+      padding: 60px 20px;
+      text-align: center;
+      background: #f8f9fa;
+    }
+
+    .certificaciones h3 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .cert-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .cert-logos img {
+      width: 120px;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .cert-logos img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo">
+      <div class="logo-icon">✚</div>
+      <div class="logo-text">
+        <span class="logo-main">NEOMED</span>
+        <span class="logo-sub">Hospital Ecatepec</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <nav class="menu">
+      <a href="index.html">SOMOS</a>
+      <a href="HOSPITALES.html">HOSPITALES</a>
+      <a href="DIRECTORIO MEDICO.HTML">DIRECTORIO MÉDICO</a>
+      <a href="servicios.html" class="active">SERVICIOS</a>
+    </nav>
+  </div>
+
+  <div class="nav-right">
+    <a href="registro.html" class="btn-registro">PRE REGISTRO →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="servicios-hero">
+  <div class="overlay"></div>
+
+  <div class="servicios-container">
+    <div class="servicios-menu">
+      <h3>SERVICIOS</h3>
+
+      <ul>
+        <li class="activo" onclick="cambiarServicio('banco', this)">BANCO DE SANGRE</li>
+        <li onclick="cambiarServicio('hospitalizacion', this)">HOSPITALIZACIÓN</li>
+        <li onclick="cambiarServicio('imagen', this)">IMAGENOLOGÍA</li>
+        <li onclick="cambiarServicio('lab', this)">LABORATORIO</li>
+        <li onclick="cambiarServicio('urgencias', this)">URGENCIAS</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENIDO -->
+<section class="servicio-info">
+  <div class="info-container">
+    <div class="info-text" id="contenidoServicio">
+      <h2>BANCO DE SANGRE</h2>
+      <p>Servicio profesional de alta calidad.</p>
+      <button onclick="irHospitales()">Ver hospitales →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICACIONES -->
+<section class="certificaciones">
+  <h3>Orgullosamente certificados</h3>
+
+  <div class="cert-logos">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_best_practices.jpg">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_CEHC.jpg">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_consejo_de_salubridad_general.jpg">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_dinstintivo_H.png">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_ISQUA.jpg">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_patient_safety_movement.jpg">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_ranking_hospitales.jpg">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_super_empresas_expansion_2025.jpg">
+    <img src="https://www.hospitalesmac.com/uploads/es/certifications/hospitales_mac_certificaciones_elssa.png">
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <h2>Estás en buenas manos</h2>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Servicios</a>
+      <a href="#">Promociones</a>
+      <a href="#">Noticias</a>
+      <a href="#">Contacto</a>
+      <a href="#">Términos</a>
+    </div>
+
+    <div class="footer-contact">
+      <p>CALL CENTER</p>
+      <div class="telefono">📞 +52 55 26326 8514</div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>NEOMED Hospital Ecatepec</p>
+  </div>
+</footer>
+
+<script>
+
+const servicios = {
+  banco: {
+    titulo: "BANCO DE SANGRE",
+    texto: "Nuestro banco de sangre opera bajo estrictos estándares de calidad y seguridad, garantizando la correcta recolección, procesamiento y almacenamiento de componentes sanguíneos. Contamos con personal especializado y tecnología que permite asegurar la compatibilidad y disponibilidad oportuna para transfusiones.",
+    img: "https://images.pexels.com/photos/12193090/pexels-photo-12193090.jpeg"
+  },
+  hospitalizacion: {
+    titulo: "HOSPITALIZACIÓN",
+    texto: "Ofrecemos áreas de hospitalización modernas y confortables diseñadas para la recuperación integral del paciente. Nuestras instalaciones están equipadas con tecnología médica avanzada y supervisión continua por personal de salud altamente capacitado.",
+    img: "https://cdn.forbes.com.mx/2020/11/GettyImages-1229605316-e1610043728247.jpg"
+  },
+  imagen: {
+    titulo: "IMAGENOLOGÍA",
+    texto: "El área de imagenología cuenta con equipos de última generación que permiten obtener diagnósticos precisos y oportunos. Realizamos estudios especializados con supervisión profesional para garantizar resultados confiables.",
+    img: "https://www.hespanol.com/fotografias/banners/Imagenologia%20RM%20B%201024x500.jpg"
+  },
+  lab: {
+    titulo: "LABORATORIO",
+    texto: "Nuestro servicio de laboratorio clínico ofrece análisis precisos mediante tecnología avanzada y estrictos controles de calidad. Contamos con personal capacitado en diversas áreas que garantizan resultados confiables para el diagnóstico médico.",
+    img: "https://images.pexels.com/photos/8442371/pexels-photo-8442371.jpeg"
+  },
+  urgencias: {
+    titulo: "URGENCIAS",
+    texto: "El servicio de urgencias brinda atención inmediata las 24 horas con personal especializado y equipo médico avanzado para actuar de forma rápida y eficiente ante cualquier situación crítica.",
+    img: "https://images.pexels.com/photos/6754173/pexels-photo-6754173.jpeg"
+  }
+};
+
+function cambiarServicio(tipo, elemento) {
+
+  const data = servicios[tipo];
+
+  document.getElementById("contenidoServicio").innerHTML = `
+    <h2>${data.titulo}</h2>
+    <p>${data.texto}</p>
+    <button onclick="irHospitales()">Ver hospitales →</button>
+  `;
+
+  document.querySelector(".servicios-hero").style.backgroundImage = `url(${data.img})`;
+
+  document.querySelectorAll(".servicios-menu li").forEach(li => {
+    li.classList.remove("activo");
+  });
+
+  elemento.classList.add("activo");
+}
+
+window.onload = () => {
+  cambiarServicio('banco', document.querySelector(".servicios-menu li"));
+};
+
+function irHospitales(){
+  window.location.href = "HOSPITALES.html";
+}
+
+</script>
+
+</body>
+</html>

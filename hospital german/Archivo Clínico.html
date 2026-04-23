@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Archivo Clínico - NEOMED</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+
+  <div class="nav-left">
+    <div class="logo">
+      <div class="logo-icon">✚</div>
+      <div class="logo-text">
+        <span class="logo-main">NEOMED</span>
+        <span class="logo-sub">Hospital Ecatepec</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <nav class="menu">
+      <a href="index.html">SOMOS</a>
+      <a href="HOSPITALES.html">HOSPITALES</a>
+      <a href="DIRECTORIO%20MEDICO.HTML">DIRECTORIO MÉDICO</a>
+      <a href="servicios.html">SERVICIOS</a>
+      <a href="archivo-clinico.html" class="active">ARCHIVO CLÍNICO</a>
+    </nav>
+  </div>
+
+</header>
+
+<!-- ================= ARCHIVO CLÍNICO ================= -->
+<section class="archivo-clinico">
+
+  <h1>📋 Archivo Clínico</h1>
+
+  <!-- DATOS -->
+  <div class="card">
+    <h2>Datos del Paciente</h2>
+    <input type="text" placeholder="Nombre completo">
+    <input type="number" placeholder="Edad">
+    
+    <select>
+      <option>Sexo</option>
+      <option>Masculino</option>
+      <option>Femenino</option>
+    </select>
+
+    <input type="date">
+    <input type="text" placeholder="Número de expediente">
+  </div>
+
+  <!-- SIGNOS -->
+  <div class="card">
+    <h2>Signos Vitales</h2>
+    <input type="text" placeholder="Presión arterial">
+    <input type="number" placeholder="Frecuencia cardíaca">
+    <input type="number" placeholder="Temperatura">
+    <input type="number" placeholder="Peso">
+    <input type="number" placeholder="Estatura">
+  </div>
+
+  <!-- TEXTO -->
+  <div class="card">
+    <h2>Motivo de Consulta</h2>
+    <textarea></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Historial Médico</h2>
+    <textarea></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Diagnóstico</h2>
+    <textarea></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Tratamiento</h2>
+    <textarea></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Médico Responsable</h2>
+    <input type="text" placeholder="Nombre del médico">
+  </div>
+
+  <div class="guardar">
+    <button>Guardar Archivo</button>
+  </div>
+
+</section>
+
+</body>
+</html>
